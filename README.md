@@ -22,6 +22,8 @@ chat_gemini/
 ├── chat2.py                   # Demonstração de streaming simples
 ├── chat_delay_hist.py         # Chat interativo completo com histórico ⭐
 ├── stream_examples.py         # Exemplos avançados de streaming
+├── teste_imagem_simples.py   # Teste de análise de imagens com Gemini
+├── imgs/                      # Pasta com imagens para teste
 ├── requirements.txt           # Dependências do projeto
 ├── .env                       # Arquivo de configuração (API Key)
 ├── .gitignore                # Arquivos ignorados pelo Git
@@ -51,7 +53,7 @@ pip install -r requirements.txt
 ```
 ou manualmente:
 ```bash
-pip install google-generativeai python-dotenv
+pip install google-generativeai python-dotenv pillow
 ```
 
 ### 4. Configure sua API Key
@@ -107,6 +109,15 @@ python stream_examples.py
   4. Stream com controle de parada
 - Usa modelo `gemini-2.5-pro`
 
+### Análise de Imagens
+```bash
+python teste_imagem_simples.py
+```
+- Teste de análise de imagens com Gemini
+- Usa modelo `gemini-2.5-flash-image`
+- Analisa imagens locais da pasta `imgs/`
+- Descreve o conteúdo das imagens automaticamente
+
 ## 🔧 Comandos Especiais
 
 ### No Chat Interativo (`chat_delay_hist.py`)
@@ -122,6 +133,7 @@ python stream_examples.py
 ### Modelos Utilizados
 - `gemini-2.5-flash` - Modelo rápido usado no chat interativo principal
 - `gemini-2.5-pro` - Modelo mais avançado usado nos exemplos e demos
+- `gemini-2.5-flash-image` - Modelo especializado para análise de imagens
 
 ### Características Técnicas
 - **Streaming**: Todos os arquivos usam streaming em tempo real
@@ -129,6 +141,7 @@ python stream_examples.py
 - **Tratamento de Erros**: Verificação de respostas filtradas e problemas de conexão
 - **Delay Personalizado**: Simulação de digitação humana (20-30ms por caractere)
 - **Interface Amigável**: Emojis, comandos especiais e formatação clara
+- **Análise de Imagens**: Suporte para análise de imagens locais com descrições automáticas
 
 ### Configurações de Segurança
 - **Padrão**: Configurações originais do Gemini
