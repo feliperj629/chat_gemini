@@ -18,12 +18,14 @@ Este repositório contém diferentes implementações de chat interativo utiliza
 
 ```
 chat_gemini/
-├── chat.py                    # Chat básico com histórico
-├── chat2.py                   # Comparação stream vs normal
-├── chat_delay_hist.py         # Chat interativo com delay de digitação
+├── chat.py                    # Chat básico com duas perguntas pré-definidas
+├── chat2.py                   # Demonstração de streaming simples
+├── chat_delay_hist.py         # Chat interativo completo com histórico ⭐
 ├── stream_examples.py         # Exemplos avançados de streaming
+├── requirements.txt           # Dependências do projeto
 ├── .env                       # Arquivo de configuração (API Key)
 ├── .gitignore                # Arquivos ignorados pelo Git
+├── venv/                     # Ambiente virtual Python
 └── README.md                  # Este arquivo
 ```
 
@@ -45,6 +47,10 @@ venv\Scripts\activate     # Windows
 
 ### 3. Instale as dependências
 ```bash
+pip install -r requirements.txt
+```
+ou manualmente:
+```bash
 pip install google-generativeai python-dotenv
 ```
 
@@ -57,37 +63,49 @@ GEMINI_API_KEY=sua_chave_aqui
 
 ## 🎯 Como Usar
 
+> **💡 Dica**: O arquivo principal do projeto é `chat_delay_hist.py` - comece por ele!
+
+### Chat Interativo Completo (Recomendado)
+```bash
+python chat_delay_hist.py
+```
+- **Arquivo principal do projeto** - Chat interativo completo
+- Interface amigável com emojis e comandos especiais
+- Comandos disponíveis:
+  - `sair` - Encerrar conversa
+  - `limpar` - Limpar histórico
+  - `mostrar` - Exibir histórico atual da conversa
+- Stream com delay de 30ms para simular digitação humana
+- Usa modelo `gemini-2.5-flash` (rápido e eficiente)
+- Tratamento robusto de erros e respostas filtradas
+
 ### Chat Básico
 ```bash
 python chat.py
 ```
-- Chat simples com duas perguntas pré-definidas
-- Demonstra streaming básico
+- Chat com duas perguntas pré-definidas sobre linguagens de programação
+- Demonstra streaming básico com histórico automático
+- Usa modelo `gemini-2.5-pro`
 
-### Chat Interativo
-```bash
-python chat_delay_hist.py
-```
-- Chat interativo completo
-- Comandos disponíveis:
-  - `sair` - Encerrar conversa
-  - `limpar` - Limpar histórico
-  - `mostrar` - Exibir histórico atual
-
-### Comparação de Modos
+### Demonstração de Streaming
 ```bash
 python chat2.py
 ```
-- Compara modo stream vs modo normal
-- Demonstra diferenças na experiência do usuário
+- Demonstração simples de streaming
+- Uma pergunta sobre IA com resposta em tempo real
+- Usa modelo `gemini-2.5-pro`
 
-### Exemplos Avançados
+
+### Exemplos Avançados de Streaming
 ```bash
 python stream_examples.py
 ```
-- Diferentes técnicas de streaming
-- Stream com delay personalizado
-- Chat com controle de parada
+- 4 exemplos diferentes de streaming:
+  1. Stream simples
+  2. Stream com delay personalizado (20ms)
+  3. Chat interativo com múltiplas perguntas
+  4. Stream com controle de parada
+- Usa modelo `gemini-2.5-pro`
 
 ## 🔧 Comandos Especiais
 
@@ -99,17 +117,22 @@ python stream_examples.py
 | `limpar` | Limpa o histórico da sessão |
 | `mostrar` | Exibe o histórico atual da conversa |
 
-## ⚙️ Configurações
+## ⚙️ Configurações e Características Técnicas
 
-### Modelos Disponíveis
-- `gemini-1.5-flash-001` - Modelo rápido e eficiente
-- `gemini-2.5-pro` - Modelo mais avançado (requer acesso especial)
+### Modelos Utilizados
+- `gemini-2.5-flash` - Modelo rápido usado no chat interativo principal
+- `gemini-2.5-pro` - Modelo mais avançado usado nos exemplos e demos
+
+### Características Técnicas
+- **Streaming**: Todos os arquivos usam streaming em tempo real
+- **Histórico Automático**: Gerenciado automaticamente pelo Gemini API
+- **Tratamento de Erros**: Verificação de respostas filtradas e problemas de conexão
+- **Delay Personalizado**: Simulação de digitação humana (20-30ms por caractere)
+- **Interface Amigável**: Emojis, comandos especiais e formatação clara
 
 ### Configurações de Segurança
-Os arquivos incluem diferentes níveis de filtros de segurança:
 - **Padrão**: Configurações originais do Gemini
-- **Equilibrado**: `BLOCK_MEDIUM_AND_ABOVE`
-- **Permissivo**: `BLOCK_ONLY_HIGH`
+- **Tratamento de Filtros**: Detecção e mensagens informativas para respostas bloqueadas
 
 ## 🐛 Solução de Problemas
 
@@ -123,8 +146,9 @@ Os arquivos incluem diferentes níveis de filtros de segurança:
 - Evite temas sensíveis ou controversos
 
 ### Erro: "models/gemini-2.5-pro is not found"
-- Use `gemini-1.5-flash-001` em vez de `gemini-2.5-pro`
+- Use `gemini-2.5-flash` em vez de `gemini-2.5-pro`
 - Verifique se você tem acesso ao modelo escolhido
+- O modelo `gemini-2.5-pro` pode não estar disponível em todas as regiões
 
 ## 📚 Exemplos de Uso
 
